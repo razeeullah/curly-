@@ -18,6 +18,10 @@
   /* ── Shared state and helpers on window.SK ─────────────────────────────── */
   const introListeners = [];
   const coreCleanup = [];
+  /* Kept in step with tools/add_responsive_images.mjs and the /assets/derived set. */
+  const IMAGE_TIERS = [480, 768, 1080, 1280];
+  const IMAGE_FULL_W = 1536;
+  const DEFAULT_IMG_SIZES = '(max-width:900px) 100vw, 55vw';
 
   const SK = window.SK = {
     $, $$, reduce, fine, mobile,
@@ -30,6 +34,16 @@
     /** callbacks: 'introStart' | 'introEnd' | 'introSkipped' */
     onIntro(cb) { introListeners.push(cb); return () => { const i = introListeners.indexOf(cb); if (i >= 0) introListeners.splice(i, 1); }; },
     emit(name, data) { introListeners.forEach(cb => cb(name, data)); },
+    /* Images built at runtime must advertise the same responsive tiers as the
+       static markup, otherwise a phone downloads the full 1536px original. */
+    derive(src, sizes) {
+      const m = /^assets\/([a-z0-9-]+?)\.webp$/.exec(src);
+      if (!m) return sizes ? { src, srcset: '', sizes: '' } : { src };
+      const base = m[1];
+      const parts = IMAGE_TIERS.map(w => `assets/derived/${base}-${w}.webp ${w}w`);
+      parts.push(`assets/${base}.webp ${IMAGE_FULL_W}w`);
+      return { src, srcset: parts.join(', '), sizes: sizes || DEFAULT_IMG_SIZES };
+    },
     isReady: false,
     sectionId: 'top'
   };
@@ -430,6 +444,8 @@
     pd.dataset.current=String(id);pd.dataset.list=list.join(',');
     $('#projectPrev').disabled=pos<=0;$('#projectNext').disabled=pos>=list.length-1;
     const render=()=>{
+      const derived=SK.derive(item.src,'(max-width:760px) 100vw, 70vw');
+      photo.srcset=derived.srcset||'';photo.sizes=derived.srcset?derived.sizes:'';
       photo.src=item.src;photo.alt=item.alt;photo.width=1330;
       photo.style.objectPosition=projectOrigin?.style.getPropertyValue('--crop')||'50% 50%';
       photo.classList.remove('full-frame');$('#frameFit').setAttribute('aria-pressed','false');$('#frameFit').textContent='View full frame';

@@ -411,7 +411,7 @@ body.is-ready .hero-line>span{transform:none}
 .big-play{position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:3;width:clamp(80px,8vw,108px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(242,240,235,.55);transition:background var(--t-hover),color var(--t-hover),border-color var(--t-hover)}
 .big-play-ico{width:22px;height:22px;fill:currentColor;margin-left:4px}
 .big-play:hover{background:var(--text);color:#0A0A0A;border-color:var(--text)}
-.reel-ring{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none;animation:spin 30s linear infinite}
+.reel-ring{position:absolute;left:50%;top:50%;translate:-50% -50%;width:125%;height:125%;max-width:none;pointer-events:none;animation:spin 30s linear infinite}
 .reel-ring text{font-family:var(--mono);font-size:8px;letter-spacing:1.7px;fill:rgba(242,240,235,.85);text-transform:uppercase}
 .reel-caption{position:absolute;left:var(--pad);bottom:clamp(24px,4vw,48px);z-index:3}
 .reel-caption h2{font-size:clamp(52px,8vw,128px);margin-top:10px;line-height:.9}

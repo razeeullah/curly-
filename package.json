@@ -7,8 +7,9 @@
   },
   "scripts": {
     "build": "node tools/build_netlify.mjs",
-    "test": "node tools/test_netlify.mjs && node --test tools/test_online.mjs",
-    "check:bundle": "node tools/check_netlify_bundle.mjs"
+    "test": "node tools/test_netlify.mjs && node tools/test_responsive_images.mjs && node --test tools/test_online.mjs",
+    "check:bundle": "node tools/check_netlify_bundle.mjs",
+    "images": "node tools/generate_responsive_images.mjs && node tools/add_responsive_images.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.12"

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { buildSite } from './build_netlify.mjs';
 const root=mkdtempSync(join(tmpdir(),'sk-netlify-'));
 try {
-  const files=['index.html','services.html','insights.html','style.css','motion.css','cinema.css','light.css','experience.css','services.css','insights.css','script.js','motion.js','robots.txt','sitemap.xml','LICENSE-CINEMATIC-MODULES.txt','_headers','admin.html','admin.js','admin.css'];
+  const files=['index.html','services.html','insights.html','404.html','style.css','motion.css','cinema.css','light.css','experience.css','services.css','insights.css','script.js','motion.js','robots.txt','sitemap.xml','LICENSE-CINEMATIC-MODULES.txt','_headers','admin.html','admin.js','admin.css'];
   for(const f of files)writeFileSync(join(root,f),'public file');
   for(const folder of ['assets','content','insights','.admin-state','archive'])mkdirSync(join(root,folder));
   writeFileSync(join(root,'assets/photo.webp'),'image bytes');

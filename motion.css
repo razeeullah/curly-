@@ -54,8 +54,13 @@
 .is-typing::after{content:'';display:inline-block;width:3px;height:1em;background:var(--gold);margin-left:2px;vertical-align:text-bottom;animation:caretBlink .6s step-end infinite}
 @keyframes caretBlink{50%{opacity:0}}
 /* 30 SVG stroke corrects the reference's transparent currentColor stroke bug.
-   The source's 6s linear / 300% traveling gradient is preserved. */
-.gradient-outline{display:block;width:5.2em;height:1.1em;max-width:100%;overflow:visible}
+   The source's 6s linear / 300% traveling gradient is preserved.
+   Geometry: viewBox "0 20 424 106" is the ink extent of "motion." at 140px/-7px.
+   Its bottom edge is y=126 — the text baseline — so flex align-items:baseline
+   seats the outline on the same baseline as the solid "In". Box width 424/140em
+   and height 106/140em make both aspect ratios exactly 1/140, so the glyphs
+   render at precisely 1em of the host heading at every breakpoint. */
+.gradient-outline{display:block;width:3.0286em;height:.7571em;max-width:100%;overflow:visible}
 .gradient-outline text{font-family:var(--sans);font-weight:500;font-size:140px;letter-spacing:-7px;fill:none;stroke:url(#goldStroke);stroke-width:1.5}
 .stroke-flow{animation:strokeFlow 6s linear infinite;animation-play-state:paused}
 @keyframes strokeFlow{to{transform:translateX(300%)}}

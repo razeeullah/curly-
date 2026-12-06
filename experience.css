@@ -146,22 +146,31 @@
 .process-path #pathDraw{stroke:var(--gold)}.process-milestone circle{fill:var(--gold)}.process-milestone text{font-family:var(--mono);font-size:16px;fill:var(--gold)}
 .process-stages{font-family:var(--sans);font-size:11px;letter-spacing:0;text-transform:none;line-height:1.7}
 .process-steps{display:block;padding-bottom:120px}
-.step{position:sticky;top:80px;min-height:480px;padding:0;margin-bottom:32px;overflow:hidden;border:0;transform-origin:top center;transition:transform .1s ease;color:#F2F0EB;--text-2:#D8D5CF;--gold:#F1CC71}
+.step{position:sticky;top:80px;min-height:360px;padding:0;margin-bottom:32px;overflow:hidden;border:0;transform-origin:top center;transition:transform .1s ease;background:#FFFFFF;border:1px solid var(--line);--gold:#896313}
+.step:nth-child(2){background:#F7F5EF}.step:nth-child(3){background:#F1EEE6}
+.step:nth-child(4){background:#EAE6DB}.step:nth-child(5){background:#E3DDCF}
+.step.active{border-color:#9B782B}
 .step:nth-child(2){top:100px;z-index:2}.step:nth-child(3){top:120px;z-index:3}.step:nth-child(4){top:140px;z-index:4}.step:nth-child(5){top:160px;z-index:5}
 .step-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.step::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#080808ed,rgba(8,8,8,.12) 85%);z-index:0}
-.step-copy{position:relative;z-index:1;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;min-height:480px}
-.step .label{margin:0 0 auto;color:#F1CC71}.step h3{font-size:clamp(34px,3.2vw,54px);margin:48px 0 20px;line-height:1.02}.step p{font-size:16px;line-height:1.6;color:#D8D5CF;max-width:34ch}
+/* The stage numeral is the graphic device: no photographic backdrop, so the
+   same still can never appear in the card and the sticky panel at once. */
+.step-num{position:absolute;right:clamp(20px,3vw,44px);top:clamp(14px,2vw,28px);z-index:0;font-family:var(--sans);font-size:clamp(110px,15vw,230px);font-weight:400;line-height:.78;letter-spacing:-.07em;color:rgba(28,28,28,.055);pointer-events:none;user-select:none}
+.step.active .step-num{color:rgba(137,99,19,.14)}
+.step-copy{position:relative;z-index:1;padding:clamp(26px,3vw,46px);display:flex;flex-direction:column;justify-content:flex-end;min-height:360px}
+.step .label{margin:0 0 auto;color:var(--gold)}.step h3{font-size:clamp(32px,3.1vw,52px);margin:24px 0 16px;line-height:1.03}.step p{font-size:16px;line-height:1.6;color:var(--text-2);max-width:38ch}
 /* The closing film is theatrical; its actual content remains the official ident. */
 .has-motion .reel{height:300svh}.reel-screen{min-height:0;height:100svh}
 .curtain--left,.curtain--right{width:50%;padding:0}.curtain span{font-size:clamp(54px,9vw,164px);font-weight:400;letter-spacing:-.055em;padding:0 .18em}
-.reel-label{top:110px}.reel-caption{bottom:64px}.reel-caption h2{font-size:clamp(60px,8vw,144px)}
-.reel-note{position:absolute;right:var(--pad);bottom:64px;max-width:28ch;z-index:2;color:#D8D5CF;font-size:12px;line-height:1.5}
+.reel-label{top:110px}.reel-caption{bottom:var(--dock-cleared,104px)}.reel-caption h2{font-size:clamp(60px,8vw,144px)}
+.reel-note{position:absolute;right:var(--pad);bottom:var(--dock-cleared,104px);max-width:28ch;z-index:2;color:#D8D5CF;font-size:12px;line-height:1.5}
 .big-play{width:88px;background:#FAF9F6;color:#1C1C1C}.reel-ring text{fill:#896313}
 /* The enquiry remains a local, honest brief export. */
 .contact{padding-top:110px;padding-bottom:110px}
-.contact-grid{grid-template-columns:5fr 6fr;gap:12%;margin-top:72px}
-.contact-statement h2{font-size:clamp(64px,8.3vw,146px);font-weight:400;line-height:.94;letter-spacing:-.055em;margin-bottom:32px}
+/* "Have a story / worth producing?" must hold two lines. "worth producing?" is
+   6.67em wide, so the statement column carries 6fr and the scale stays under
+   the measured fit limit from 1024px (68px) through 2560px (173px). */
+.contact-grid{grid-template-columns:6fr 5fr;gap:12%;margin-top:72px}
+.contact-statement h2{font-size:clamp(52px,6.1vw,124px);font-weight:400;line-height:.94;letter-spacing:-.055em;margin-bottom:32px}
 .contact-statement>p{font-size:18px;line-height:1.6;max-width:29ch}
 .magnet-field{position:relative;top:auto;right:auto;bottom:auto;width:min(100%,420px);height:auto;aspect-ratio:12/8;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:6px;z-index:auto;opacity:.4;margin-top:48px;pointer-events:none}
 .magnet-dot{width:100%;height:100%;border-radius:3px}.mesh-toggle{margin-top:20px}.mesh{opacity:.38}
@@ -188,7 +197,7 @@
  .has-motion .split{height:auto}.split-sticky{display:grid;grid-template-columns:1fr 1fr;position:relative;height:auto}.split-track{position:relative;transform:none}.split-track--copy{display:flex;flex-direction:column-reverse}.split-cell{height:440px}.split-copy{padding:28px}.split-copy h3{font-size:42px}.split-copy>p{font-size:15px}
  .expertise-head{grid-template-columns:1fr;gap:28px}.expertise-head h2{font-size:11vw}.expertise-head p{max-width:45ch}.service-body{padding-left:44px}
  .people-grid{grid-template-columns:1fr;gap:40px}.people-copy h2{font-size:10vw}.people-copy p{max-width:45ch}.roles{grid-template-columns:repeat(3,1fr);gap:12px}.role{height:300px}.role-face{padding:24px}.role-front strong{font-size:24px}.role-text{font-size:16px}
- .process-track{display:block}.process-visual{position:sticky;top:var(--header-h);z-index:6;background:var(--page-bg);display:flex;align-items:center;gap:24px;padding:8px 0;margin-bottom:24px}.process-photo{width:90px;height:64px;flex:none}.process-photo .process-label{display:none}.process-path{width:64px;height:64px;flex:none;margin:0}.process-stages{font-size:11px;max-width:34ch;margin:0}.process-steps{padding-bottom:40px}.step{min-height:360px;top:160px}.step-copy{min-height:360px}.step:nth-child(2){top:176px}.step:nth-child(3){top:192px}.step:nth-child(4){top:208px}.step:nth-child(5){top:224px}
+ .process-track{display:block}.process-visual{position:sticky;top:var(--header-h);z-index:6;background:var(--page-bg);display:flex;align-items:center;gap:24px;padding:8px 0;margin-bottom:24px}.process-photo{width:90px;height:64px;flex:none}.process-photo .process-label{display:none}.process-path{width:64px;height:64px;flex:none;margin:0}.process-stages{font-size:11px;max-width:34ch;margin:0}.process-steps{padding-bottom:40px}.step{min-height:280px;top:132px}.step-copy{min-height:280px}.step:nth-child(2){top:146px}.step:nth-child(3){top:160px}.step:nth-child(4){top:174px}.step:nth-child(5){top:188px}
  .contact-grid{grid-template-columns:1fr;gap:64px}.contact-statement h2{font-size:14vw}.contact-statement>p{max-width:36ch}.magnet-field{position:absolute;right:0;top:0;opacity:.18;width:40%;margin:0}.contact-statement>h2,.contact-statement>p,.mesh-toggle{position:relative;z-index:1}.contact-statement h2{max-width:8ch}.contact-statement .mesh-toggle{margin-top:24px}.footer-tag{font-size:9vw}
 }
 @media(max-width:760px){
@@ -211,7 +220,7 @@
  .kinetic-track span{font-size:16vw}.kinetic-track i{margin:0 16px}.kinetic-band{padding:24px 0 48px}
  .expertise-head{margin:40px 0}.expertise-head h2{font-size:16vw}.expertise-head p{font-size:17px}.service summary{grid-template-columns:26px minmax(0,1fr) 32px;gap:10px;padding:24px 0}.service-name{font-size:clamp(23px,6.6vw,40px)}.service-body{display:block;padding:0 0 28px}.service-figure{margin-bottom:24px}.service-body>p{font-size:16px;margin-bottom:20px;max-width:34ch}.service-body .link-arrow{font-size:10px}.grade{display:block;margin-top:72px;padding-top:36px}.grade h3{font-size:12vw}.grade-visual{margin-top:32px;aspect-ratio:4/3}.grade-copy p:not(.label){font-size:16px}
  .people-grid{margin-top:36px;gap:32px}.people-copy h2{font-size:15vw}.people-copy p{font-size:16px}.roles{grid-template-columns:1fr;gap:16px;margin-top:40px}.role{height:300px}.role-front strong{font-size:32px}.role-text{font-size:22px}
- .process h2{font-size:16vw;margin-top:40px}.process-intro{font-size:17px;margin:28px 0 48px}.process-visual{gap:14px}.process-stages{font-size:9px;max-width:24ch}.process-path{width:48px;height:64px}.process-photo{width:72px;height:64px}.step-copy{padding:28px}.step h3{font-size:11vw;margin:40px 0 16px}.step p{font-size:15px;line-height:1.6}.step .label{font-size:9px}.step,.step-copy{min-height:340px}
+ .process h2{font-size:16vw;margin-top:40px}.process-intro{font-size:17px;margin:28px 0 48px}.process-visual{gap:14px}.process-stages{font-size:9px;max-width:24ch}.process-path{width:48px;height:64px}.process-photo{width:72px;height:64px}.step-copy{padding:28px}.step h3{font-size:10.5vw;margin:18px 0 12px}.step p{font-size:15px;line-height:1.6}.step .label{font-size:9px}.step,.step-copy{min-height:280px}
  .reel-screen{min-height:0}.curtain--left,.curtain--right{width:50%}.curtain span{font-size:16vw;padding:0 .12em}.big-play{width:70px}.reel-caption{bottom:86px}.reel-caption h2{font-size:15vw}.reel-note{left:var(--pad);right:auto;bottom:32px;font-size:10px;max-width:32ch}.reel-label{top:100px;gap:12px}.reel-label .label{font-size:8px}
  .contact-grid{margin-top:48px;gap:44px}.contact-statement h2{font-size:21vw;max-width:8ch}.contact-statement>p{font-size:17px;max-width:28ch}.magnet-field{position:relative;top:auto;right:auto;width:min(100%,320px);aspect-ratio:8/6;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));opacity:.3;margin:36px 0 0}.mesh-toggle{font-size:10px}.field-row{gap:20px}.field label .opt{font-size:10px}.submit{margin-top:12px}.brief-success h3{font-size:36px}
  .footer{padding:48px 24px 108px}.footer-brand{display:block;max-width:100%}.footer-brand img{width:64px;margin-bottom:32px}.footer-tag{display:block;font-size:14vw;line-height:.96}.footer-nav{justify-content:flex-start;gap:0;display:grid;grid-template-columns:1fr 1fr;margin:40px 0;font-size:14px}.footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}.footer-links{gap:20px}.footer-bottom .label{order:3}.motion-credit{font-size:10px}.footer .label{order:initial}
@@ -376,3 +385,9 @@ img[src$="portrait-v2.webp"]{object-position:58% 42%}
  .studio-stats{grid-template-columns:1fr 1fr;gap:20px 14px}
  .director-card{padding:18px}
 }
+
+/* Unverified client, award, team and scale claims carry a visible disclosure,
+   matching the illustrative labelling already used by the portfolio. */
+.placeholder-note{max-width:62ch;margin:0 0 24px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;line-height:1.6;color:var(--text-2);border-left:1px solid var(--gold);padding-left:12px}
+.footer .placeholder-note,.contact .placeholder-note{color:var(--text-2)}
+@media(max-width:760px){.placeholder-note{font-size:10px;margin-bottom:18px}}

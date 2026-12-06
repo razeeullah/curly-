@@ -38,7 +38,10 @@ export function buildSite(root = resolve(dirname(fileURLToPath(import.meta.url))
   };
   assets('assets');
   const imageNames=[];
-  const catalog=directory=>{for(const entry of readdirSync(join(root,directory),{withFileTypes:true})){if(entry.name.startsWith('.'))continue;const name=join(directory,entry.name);if(entry.isDirectory())catalog(name);else if(/\.(png|webp|jpe?g)$/i.test(name))imageNames.push(name.replaceAll('\\','/'))}};
+  const catalog=directory=>{for(const entry of readdirSync(join(root,directory),{withFileTypes:true})){if(entry.name.startsWith('.'))continue;const name=join(directory,entry.name);
+    // assets/derived/ holds build-generated responsive sizes, not selectable originals.
+    if(entry.isDirectory()){if(name.replaceAll('\\','/')!=='assets/derived')catalog(name);}
+    else if(/\.(png|webp|jpe?g)$/i.test(name))imageNames.push(name.replaceAll('\\','/'))}};
   catalog('assets');
   const admin=readFileSync(join(dist,'admin.html'),'utf8').replace('<body>','<body data-runtime="netlify">').replace(/(<p id="editorMode">)[\s\S]*?(<\/p>)/,'$1Online editor · Saved to Netlify content storage.$2').replace(/(<p id="loginInstructions">)[\s\S]*?(<\/p>)/,'$1Sign in with the administrator password configured in Netlify. Set SK_ADMIN_PASSWORD with Functions scope and redeploy to activate editing.$2').replace('Local editor password</label>','Administrator password</label>');writeFileSync(join(dist,'admin.html'),admin);
 
@@ -55,7 +58,9 @@ export function buildSite(root = resolve(dirname(fileURLToPath(import.meta.url))
   publicSettings.offices = (settings.offices || []).map(o => ({ city: o.city, approved: o.approved === true, address: o.approved === true ? o.address || '' : '', mapUrl: o.approved === true ? o.mapUrl || '' : '', embedUrl: o.approved === true ? o.embedUrl || '' : '' }));
   mkdirSync(join(dist, 'content'), { recursive: true });
   writeFileSync(join(dist, 'content/public.json'), JSON.stringify({ projects: data.projects, posts, settings: publicSettings }, null, 2) + '\n'); count++;
-  writeFileSync(join(dist, '404.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found — SK Films Productions</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/light.css"><link rel="stylesheet" href="/services.css"></head><body><main class="services-intro"><p>SK Films Productions / 404</p><h1>A different<br>scene.</h1><p>This page could not be found.</p><a class="service-cta" href="/">Return to the website <span aria-hidden="true">↗</span></a></main></body></html>\n'); count++;
+  // 404.html is authored at the root (absolute asset paths) so it can also be
+  // previewed locally; Netlify serves it for any unmatched URL.
+  copy('404.html');
   const deployContext=process.env.CONTEXT||'dev';
   const scope=process.env.DEPLOY_ID||createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0,16);
   const storeName=deployContext==='production'?'sk-films-live-v1':'sk-films-preview-'+scope.replace(/[^a-zA-Z0-9-]/g,'').slice(0,40);

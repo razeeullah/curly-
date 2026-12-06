@@ -38,6 +38,7 @@ The collection follows the opening. Studio continues through a four-part image n
 ## Files
 
 - `index.html`: semantic page, original-media dialogs and controls.
+- `404.html`: authored at the root with absolute asset paths, so it previews locally and works for any unmatched URL on Netlify. Carries the standard header/footer plus editorial recovery links; `noindex` and absent from `sitemap.xml`.
 - `insights.html`, `insights.css`: public blog index and generated article styling.
 - `admin.html`, `admin.js`, `admin.css`: shared local/online content editor.
 - `netlify/functions/`, `lib/online-*.mjs`: online authentication, durable content/uploads and server-rendered pages.
@@ -49,7 +50,9 @@ The collection follows the opening. Studio continues through a four-part image n
 - `motion.css`: scoped source-derived effect styling.
 - `light.css`: light palette and contrasting media controls.
 - `experience.css`: final collection, editorial Studio/About, photographic process and contact/footer compositions.
-- `script.js`: media, menu, portfolio, project dialogs and local brief export.
+- `assets/derived/`: generated 480/768/1080/1280px WebP tiers for the sharp illustrative stills. Build artifacts, not editable content. Regenerate with `npm run images`.
+- `tools/generate_responsive_images.mjs`, `tools/add_responsive_images.mjs`: produce the derivative tiers and write matching `srcset`/`sizes` into the static pages. `lib/online-render.mjs` mirrors the same tiers for server-rendered cards; `tools/test_responsive_images.mjs` verifies both paths and that uploaded `/media/` images never invent derivatives.
+- `script.js`: media, menu, portfolio, project dialogs and local brief export. `SK.derive()` gives images created at runtime the same responsive tiers as the markup.
 - `motion.js`: effect lifecycle, source algorithms and GSAP scroll contexts.
 - `AGENTS.md`: maintenance instructions.
 - `ANIMATION_AUDIT.md`: all 30 components, original behavior, adaptations and actual verification status.

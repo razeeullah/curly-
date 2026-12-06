@@ -159,7 +159,14 @@
   function clearTrail(){pool.forEach(el=>{el.style.transition='none';el.style.opacity='0';});}
   function ensureTrail(layer){
     if(!pool.length || !pool[0].isConnected){
-      pool=Array.from({length:20},(_,i)=>{const el=document.createElement('img');el.className='trail-still';el.alt='';el.setAttribute('aria-hidden','true');el.src='assets/'+['story-v2.webp','landscape-v2.webp','camera-v2.webp','portrait-v2.webp','hero-v2.webp','stage-v2.webp'][i%6];return el;});
+      pool=Array.from({length:20},(_,i)=>{
+        const el=document.createElement('img');el.className='trail-still';el.alt='';el.setAttribute('aria-hidden','true');
+        // Decorative 160x200px thumbnails: request the smallest tier, not the 1536px original.
+        const d=SK.derive('assets/'+['story-v2.webp','landscape-v2.webp','camera-v2.webp','portrait-v2.webp','hero-v2.webp','stage-v2.webp'][i%6],'160px');
+        el.src=d.src;
+        if(d.srcset){el.srcset=d.srcset;el.sizes=d.sizes;}
+        return el;
+      });
       trailOwner=null;
     }
     if(trailOwner!==layer){clearTrail();layer.append(...pool);trailOwner=layer;}
@@ -350,7 +357,11 @@
   const stages=[['story-v2.webp','Concept development'],['stage-v2.webp','Pre-production'],['hero-v2.webp','Production'],['camera-v2.webp','Post-production'],['landscape-v2.webp','Delivery']];
   const stateImages=stages.map(([src,title],i)=>{
     const img=i===0?processImage:document.createElement('img');
-    img.src='assets/'+src;img.alt='Illustrative production frame — '+title;img.classList.add('process-state');img.classList.toggle('active',i===0);if(i>0){img.loading='lazy';photo.insertBefore(img,$('#processLabel'));}return img;
+    // Route runtime images through SK.derive so phones get a 480/768px candidate.
+    const d=SK.derive('assets/'+src,'(max-width:900px) 100vw, 55vw');
+    img.src=d.src;
+    if(d.srcset){img.srcset=d.srcset;img.sizes=d.sizes;}
+    img.alt='Illustrative production frame — '+title;img.classList.add('process-state');img.classList.toggle('active',i===0);if(i>0){img.loading='lazy';photo.insertBefore(img,$('#processLabel'));}return img;
   });
   function activateStage(i){
     // ScrollTrigger can enter synchronously during setup, before these arrays exist.
@@ -405,8 +416,10 @@
       const steps=$$('.step');
       // 02 The Studio's natural-flow features own their state triggers.
       narrativeFeatures.forEach((feature,i)=>ST.create({trigger:feature,start:'top 60%',end:'bottom 40%',onEnter:()=>activateNarrative(i),onEnterBack:()=>activateNarrative(i)}));
-      // 05 Older cards scale to .95 / opacity .6 as their successor arrives.
-      if(desktop||innerHeight>=600)steps.slice(0,-1).forEach((step,i)=>gsap.to(step,{scale:.95,opacity:.6,scrollTrigger:{trigger:steps[i+1],start:'top 80%',end:'top 20%',scrub:true}}));
+      // 05 Older cards recede as their successor arrives. The panels are now opaque
+      // typographic slates, so depth comes from scale alone — an opacity fade would
+      // let the next card ghost through the current one.
+      if(desktop||innerHeight>=600)steps.slice(0,-1).forEach((step,i)=>gsap.to(step,{scale:.95,scrollTrigger:{trigger:steps[i+1],start:'top 80%',end:'top 20%',scrub:true}}));
       // 06 Real path length plus scroll-synchronized milestone opacity.
       const path=$('#pathDraw');path.removeAttribute('pathLength');const len=path.getTotalLength();
       gsap.fromTo(path,{strokeDasharray:len,strokeDashoffset:len},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#processTrack',start:'top top',end:'bottom bottom',scrub:.3,onUpdate:self=>activateStage(Math.min(4,Math.floor(self.progress*5)))}});
